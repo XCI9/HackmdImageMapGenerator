@@ -20,7 +20,9 @@
 body {
   margin: 0;
   min-height: 100vh;
+  overflow: hidden;
   font-family: "Noto Sans TC", sans-serif;
+  font-size: 0.95rem;
   color: var(--ink);
   background:
     radial-gradient(circle at 18% 8%, rgba(255, 138, 61, 0.16), transparent 34%),
@@ -42,8 +44,11 @@ body {
 
 .hero {
   max-width: 1100px;
-  margin: 28px auto 12px;
+  margin: 16px auto 12px;
   padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .hero h1 {
@@ -52,10 +57,11 @@ body {
   letter-spacing: 0.04em;
   margin: 0;
   font-size: clamp(1.7rem, 4vw, 2.5rem);
+  flex-shrink: 0;
 }
 
 .hero p {
-  margin: 8px 0 0;
+  margin: 0;
   max-width: 760px;
   line-height: 1.45;
 }
@@ -78,10 +84,30 @@ body {
   padding: 16px;
 }
 
+.input-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
 .input-panel label {
   font-weight: 700;
-  display: block;
-  margin-bottom: 8px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.input-header .hint {
+  flex: 1;
+  margin: 0;
+  text-align: right;
+  opacity: 0.78;
+  font-size: 0.92rem;
+}
+
+.status-row {
+  margin-top: 8px;
 }
 
 .url-row {
@@ -164,6 +190,9 @@ input[type="color"] {
   margin-top: 14px;
   display: grid;
   gap: 14px;
+  grid-template-columns: 1fr;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
 }
 
 .hidden {
@@ -176,12 +205,13 @@ input[type="color"] {
 
 .canvas-frame {
   position: relative;
-  width: min(100%, 1000px);
+  width: min(100%, 2400px);
   margin: 0 auto;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   overflow: hidden;
   background: #121b19;
+  cursor: crosshair;
 }
 
 #previewImage {
@@ -230,27 +260,26 @@ input[type="color"] {
 table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 980px;
+  min-width: 900px;
 }
 
 col.shape-col-width {
-  width: 320px;
+  width: 280px;
 }
 
-col.width-col-width,
-col.opacity-col-width {
-  width: 92px;
+col.border-fill-col-width {
+  width: 160px;
 }
 
 col.active-col-width,
 col.delete-col-width {
-  width: 84px;
+  width: 68px;
 }
 
 th,
 td {
   border: 1px solid var(--line);
-  padding: 8px;
+  padding: 6px;
   text-align: left;
   background: rgba(8, 13, 12, 0.76);
 }
@@ -267,21 +296,14 @@ tr.active-row td {
 
 th.shape-col,
 td.shape-col {
-  min-width: 250px;
-}
-
-th.width-col,
-td.width-col,
-th.opacity-col,
-td.opacity-col {
-  width: 92px;
+  min-width: 220px;
 }
 
 th.active-col,
 td.active-col,
 th.delete-col,
 td.delete-col {
-  width: 84px;
+  width: 68px;
   text-align: center;
 }
 
@@ -292,17 +314,71 @@ td.shape-col .coord-row {
   gap: 6px;
 }
 
-td.shape-col select {
+td.shape-col select,
+td.shape-col input[type="text"] {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+td.border-width-fill-col {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+td:nth-child(4) input[type="text"] {
   width: 100%;
 }
 
-td.shape-col input[type="number"] {
-  width: 100%;
+.border-width-row {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  align-items: flex-start;
 }
 
-td.width-col input[type="number"],
-td.opacity-col input[type="number"] {
-  width: 72px;
+.border-item,
+.width-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mini-label {
+  font-weight: 600;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.fill-sub-row {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.color-picker {
+  flex-shrink: 0;
+}
+
+.color-picker input[type="color"] {
+  width: 40px;
+  height: 34px;
+}
+
+.opacity-slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.opacity-slider input[type="range"] {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  accent-color: var(--accent-2);
 }
 
 .active-radio {
@@ -410,6 +486,22 @@ td.opacity-col input[type="number"] {
   padding: 0 12px 12px;
 }
 
+@media (min-width: 1024px) {
+  .hero {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    flex-shrink: 0;
+  }
+
+  .hero p {
+    flex: 1;
+  }
+}
+
 @media (max-width: 900px) {
   .url-row {
     flex-direction: column;
@@ -428,5 +520,46 @@ td.opacity-col input[type="number"] {
   th.shape-col,
   td.shape-col {
     min-width: 220px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .app-shell {
+    max-width: 1600px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .canvas-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .canvas-frame {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    max-height: calc(100vh - 220px);
+    overflow: auto;
+  }
+
+  #drawHint {
+    margin-top: auto;
+  }
+
+  .table-panel {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 280px);
+  }
+
+  .table-wrap {
+    flex: 1;
+    overflow-y: auto;
   }
 }

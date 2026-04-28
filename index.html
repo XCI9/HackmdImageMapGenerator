@@ -21,7 +21,10 @@
 
     <main class="app-shell">
       <section class="panel input-panel" id="inputPanel">
-        <label for="imageUrl">HackMD 圖片 URL</label>
+        <div class="input-header">
+          <label for="imageUrl">HackMD 圖片 URL</label>
+          <p class="hint">支援 jpg、png、webp。若圖片無法載入，請確認網址可公開存取。</p>
+        </div>
         <div class="url-row">
           <input
             id="imageUrl"
@@ -31,8 +34,9 @@
           />
           <button id="loadBtn" class="btn primary">載入圖片</button>
         </div>
-        <p class="hint">支援 jpg、png、webp。若圖片無法載入，請確認網址可公開存取。</p>
-        <p class="status" id="statusText" role="status" aria-live="polite"></p>
+        <div class="status-row">
+          <p class="status" id="statusText" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <section class="workspace hidden" id="workspaceSection">
@@ -56,24 +60,18 @@
           <div class="table-wrap">
             <table>
               <colgroup>
-                <col class="shape-col-width" />
-                <col />
-                <col class="width-col-width" />
-                <col />
-                <col class="opacity-col-width" />
-                <col />
                 <col class="active-col-width" />
+                <col class="shape-col-width" />
+                <col class="border-fill-col-width" />
+                <col />
                 <col class="delete-col-width" />
               </colgroup>
               <thead>
                 <tr>
-                  <th>Shape</th>
-                  <th>Border</th>
-                  <th>Width</th>
-                  <th>Fill</th>
-                  <th>Opacity</th>
-                  <th>Link</th>
                   <th>Active</th>
+                  <th>Shape</th>
+                  <th>Border / Fill</th>
+                  <th>Link</th>
                   <th>Delete</th>
                 </tr>
               </thead>

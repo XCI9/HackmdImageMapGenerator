@@ -158,7 +158,7 @@ function escapeHtml(value) {
 function renderRegionsTable() {
   if (appState.regions.length === 0) {
     refs.regionsTbody.innerHTML =
-      '<tr><td colspan="8">尚未新增區域，請先點「新增區域」。</td></tr>';
+      '<tr><td colspan="5">尚未新增區域，請先點「新增區域」。</td></tr>';
     return;
   }
 
@@ -169,30 +169,6 @@ function renderRegionsTable() {
 
       return `
         <tr class="${rowClass}">
-          <td class="shape-col">
-            <select data-id="${region.id}" data-field="shape">
-              <option value="rect" selected>rect</option>
-            </select>
-            <div class="coord-row">
-              ${buildRowInput(region, "x", "number", 'step="1" min="0"')}
-              ${buildRowInput(region, "y", "number", 'step="1" min="0"')}
-              ${buildRowInput(region, "width", "number", 'step="1" min="1"')}
-              ${buildRowInput(region, "height", "number", 'step="1" min="1"')}
-            </div>
-          </td>
-          <td>${buildRowInput(region, "strokeColor", "color")}</td>
-          <td class="width-col">${buildRowInput(region, "strokeWidth", "number", 'step="1" min="1" max="30"')}</td>
-          <td>${buildRowInput(region, "fillColor", "color")}</td>
-          <td class="opacity-col">${buildRowInput(region, "fillOpacity", "number", 'step="0.05" min="0" max="1"')}</td>
-          <td>
-            <input
-              data-id="${region.id}"
-              data-field="href"
-              type="text"
-              placeholder="https://... 或 #section"
-              value="${escapeHtml(region.href)}"
-            />
-          </td>
           <td class="active-col">
             <input
               class="active-radio"
@@ -202,6 +178,40 @@ function renderRegionsTable() {
               data-id="${region.id}"
               ${activeClass ? 'checked="checked"' : ""}
               aria-label="Set active region"
+            />
+          </td>
+          <td class="shape-col">
+            <select data-id="${region.id}" data-field="shape">
+              <option value="rect" selected>rect</option>
+            </select>
+            <div class="coord-row">
+              ${buildRowInput(region, "x", "text")}
+              ${buildRowInput(region, "y", "text")}
+              ${buildRowInput(region, "width", "text")}
+              ${buildRowInput(region, "height", "text")}
+            </div>
+          </td>
+          <td class="border-width-fill-col">
+            <div class="border-width-row">
+              <div class="border-item">
+                ${buildRowInput(region, "strokeColor", "color")}
+              </div>
+              <div class="width-item">
+                ${buildRowInput(region, "strokeWidth", "number", 'step="1" min="1" max="30"')}
+              </div>
+            </div>
+            <div class="fill-sub-row">
+              <div class="color-picker">${buildRowInput(region, "fillColor", "color")}</div>
+              <div class="opacity-slider"><input data-id="${region.id}" data-field="fillOpacity" type="range" min="0" max="1" step="0.05" value="${region.fillOpacity}" /></div>
+            </div>
+          </td>
+          <td>
+            <input
+              data-id="${region.id}"
+              data-field="href"
+              type="text"
+              placeholder="https://... 或 #section"
+              value="${escapeHtml(region.href)}"
             />
           </td>
           <td class="delete-col">
